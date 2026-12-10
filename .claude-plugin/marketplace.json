@@ -1,0 +1,16 @@
+{
+  "name": "commandit",
+  "owner": {
+    "name": "CommandIT"
+  },
+  "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
+  "plugins": [
+    {
+      "name": "commandit",
+      "source": "./",
+      "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
+      "version": "1.0.0",
+      "category": "productivity"
+    }
+  ]
+}

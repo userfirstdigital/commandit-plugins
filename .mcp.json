@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "commandit": {
+      "type": "http",
+      "url": "https://api.commandit.com/mcp"
+    }
+  }
+}

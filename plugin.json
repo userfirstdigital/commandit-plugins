@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "commandit",
+  "version": "1.0.0",
+  "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
+  "author": {
+    "name": "CommandIT",
+    "url": "https://github.com/userfirstdigital/commandit-plugins"
+  },
+  "homepage": "https://github.com/userfirstdigital/commandit-plugins",
+  "repository": "https://github.com/userfirstdigital/commandit-plugins",
+  "keywords": [
+    "msp",
+    "psa",
+    "rmm",
+    "tickets",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CommandIT",
+        "shortDescription": "Tickets, devices and quotes",
+        "developerName": "CommandIT",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/userfirstdigital/commandit-plugins",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}
