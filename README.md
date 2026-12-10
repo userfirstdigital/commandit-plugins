@@ -44,6 +44,6 @@ In CommandIT, open **Profile → Connected AI tools** and disconnect the tool th
 
 ## Other AI tools
 
-Any tool that connects to MCP servers over HTTP can use the address `https://api.commandit.com/mcp`.
+Any tool that connects to MCP servers over HTTP can use the address `https://api.commandit.com/mcp`. In CommandIT, open **Profile → Connected AI tools → Connect an AI tool** (**Connect another AI tool** once you have a connection) and choose **Other tools** for step-by-step setup and the **Server address**.
 
-Plugin version 1.0.0.
+Plugin version 1.0.1.
