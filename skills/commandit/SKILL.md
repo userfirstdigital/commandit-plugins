@@ -1,6 +1,6 @@
 ---
 name: commandit
-description: "What CommandIT is and how this connection acts in it: as the signed-in person, under their permissions and audited; anything a client would see waits as a proposal; finding clients and records."
+description: "What CommandIT is and how this connection acts in it: as the signed-in person, under their permissions and audited; anything a client would see waits as a proposal unless the client's AI action rules let it happen at once; finding clients and records."
 ---
 
 # CommandIT
@@ -11,7 +11,7 @@ CommandIT runs an MSP's clients, tickets, devices, quotes and projects. Read thi
 
 1. Every call acts as the person who signed in to this connection, with that person's permissions, and is audited under their name.
 2. A tool you cannot see may be one whose scope this connection does not hold, or one whose capability is not available for this account. Tell the person which tool you needed; do not look for another route to the same thing.
-3. Anything a client would see is a proposal. It waits in **Profile → Connected AI tools** until the person sends it or applies it. Check on it with `get_proposal_status`.
+3. Anything a client would see is a proposal, unless this connection holds `workspace:act` and the client's AI action rules let it happen at once. The call's answer says which happened. A proposal waits for the person to send or apply it, at the proposal link the answer gives. Check on it with `get_proposal_status`.
 4. The connection is limited to 60 tool calls a minute. Past that the server answers 429 with a Retry-After; wait that long before calling again.
 
 ## Scopes
@@ -20,11 +20,12 @@ This connection holds some or all of these scopes:
 
 - `device_investigation:read`: run read-only checks on devices you can reach.
 - `device_investigation:request_change`: propose a device change for a technician to confirm in CommandIT.
+- `device_investigation:terminal`: open terminal sessions on devices; a person approves each one where your AI action rules say Ask.
 - `workspace:read`: read devices, documents, tickets, people, projects, roadmap and quotes, as you can.
 - `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes and roadmap items. Nothing it does reaches a client.
-- `workspace:propose`: draft proposals for the person to review, through `propose_client_reply`, `propose_status_change` and `propose_quote_send`.
+- `workspace:propose`: reply to clients, move and resolve tickets through `reply_to_client`, `set_ticket_status` and `resolve_ticket`, as proposals the person reviews, and prepare a quote with `propose_quote_send`.
 - `client_records:read`: read client records for reports, including retired devices, purchases, invoices and people's licences.
-- `workspace:act`: attach files to tickets as internal files.
+- `workspace:act`: attach files to tickets as internal files, and let a reply, a status change or a resolution happen at once where the client's AI action rules allow it.
 
 ## Finding clients and records
 
