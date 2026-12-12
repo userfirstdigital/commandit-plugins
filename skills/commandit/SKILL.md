@@ -26,6 +26,7 @@ This connection holds some or all of these scopes:
 - `workspace:propose`: reply to clients, move and resolve tickets through `reply_to_client`, `set_ticket_status` and `resolve_ticket`, as proposals the person reviews, and prepare a quote with `propose_quote_send`.
 - `client_records:read`: read client records for reports, including retired devices, purchases, invoices and people's licences.
 - `workspace:act`: attach files to tickets as internal files, and let a reply, a status change or a resolution happen at once where the client's AI action rules allow it.
+- `workspace:tasks`: manage your to-do and tasks: add, change, finish and delete them, give them to colleagues and follow them. Nothing it does reaches a client.
 
 ## Finding clients and records
 
