@@ -12,7 +12,7 @@ Use this when the person asks about a ticket, wants a note, time or a task recor
 1. Find the ticket with `search_tickets`, or with `search_ticket_text` for words inside one client's tickets, updates and tasks.
 2. Read it with `get_ticket` before you change anything. Keep the revision it returns; `update_ticket` needs it.
 3. Read the history with `list_ticket_updates` and the plan with `list_ticket_tasks`. Read an attached file with `get_attachment` when its text matters.
-4. Make the internal change: a note with `add_internal_note`, time with `log_time`, fields with `update_ticket`, tasks with `add_task`, `update_task` and `reorder_tasks`.
+4. Make the internal change: a note with `add_internal_note`, time with `log_time`, fields with `update_ticket`, tasks with `add_task`, `update_task`, `delete_task` and `reorder_tasks`.
 5. Reply to the client with `reply_to_client`, move the ticket with `set_ticket_status`, and close it with `resolve_ticket`. Each one acts at once only where the client's AI action rules and this connection allow it; otherwise it waits as a proposal the person finishes from the ticket. Read the result's outcome and tell the person which happened.
 
 ## Tools
@@ -29,7 +29,9 @@ Use this when the person asks about a ticket, wants a note, time or a task recor
 - `update_ticket`: change priority, impact, urgency, type, subtype, assigned user or assigned team, with the revision from `get_ticket`.
 - `add_task`: add an internal task to a ticket's task plan; the client neither sees it nor can complete it.
 - `update_task`: change a task's name, instructions, assignee, due date or status; completing a task is setting a closed status.
+- `delete_task`: deletes a ticket's or project's task. A task the client sees is refused as task_client_visible, and a task other tasks depend on is refused as TASK_HAS_DEPENDENTS or ANSWER_KEY_IN_USE; the person frees it and deletes it on the web. To drop a to-do, use `remove_todo` with `drop` set to true.
 - `reorder_tasks`: set the order of a ticket's tasks; none may be a task the client sees.
+- `follow_task`: follows a ticket's or project's task, or stops following it with `follow` set to false. A followed task shows on `list_my_todo`'s watching view; following sends no notifications.
 - `attach_file`: attach a file to a ticket as an internal file, with an internal note that carries it; the client never sees it.
 - `reply_to_client`: reply to the client on a ticket; its outcome is sent, proposed or refused, by the client's AI action rules.
 - `set_ticket_status`: move a ticket to a status that does not close it; its outcome is moved, proposed or refused.
