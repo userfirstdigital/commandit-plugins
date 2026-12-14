@@ -1,6 +1,6 @@
 {
   "name": "commandit",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
   "author": {
     "name": "CommandIT",
@@ -15,5 +15,12 @@
     "tickets",
     "mcp"
   ],
-  "logo": "assets/logo.svg"
+  "displayName": "CommandIT",
+  "license": "MIT",
+  "suggestedPrompts": [
+    "What tickets are assigned to me today?",
+    "Why is this device slow? Investigate it read-only first.",
+    "Draft a reply to this ticket for me to review and send."
+  ],
+  "logo": "assets/logo.png"
 }

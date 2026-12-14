@@ -26,24 +26,36 @@ agy plugin install https://github.com/userfirstdigital/commandit-plugins
 
 ## Sign in
 
-The browser opens CommandIT. Sign in and approve the connection. Your CommandIT administrator must have turned on connected AI tools for your workspace. If Codex did not open the sign-in when you installed the plugin, run `codex mcp login commandit`.
+Installing the plugin does not start sign-in. Sign in with the command for your tool:
+
+- Claude Code: run `claude mcp login plugin:commandit:commandit` in a terminal.
+- Codex: run `codex mcp login commandit`.
+- Antigravity: type `/plugin`, expand **commandit** under **Installed**, and choose **Sign in**.
+
+Your browser opens CommandIT. Sign in and approve the connection. Your CommandIT administrator must have turned on connected AI tools for your workspace.
 
 ## Update
 
-- Claude Code: `claude plugin update commandit@commandit`, then restart Claude Code.
-- Codex: `codex plugin marketplace upgrade commandit`, then `codex plugin remove commandit@commandit` and `codex plugin add commandit@commandit`.
-- Antigravity: `agy plugin uninstall commandit`, then `agy plugin install https://github.com/userfirstdigital/commandit-plugins`.
+- Claude Code: `claude plugin marketplace update commandit`, then `claude plugin update commandit@commandit`, then restart Claude Code.
+- Codex: `codex plugin marketplace upgrade`.
+- Antigravity: run `agy plugin install https://github.com/userfirstdigital/commandit-plugins` again. It replaces the plugin.
 
 ## Disconnect
 
 In CommandIT, open **Profile → Connected AI tools** and disconnect the tool there. Then remove the plugin:
 
 - Claude Code: `claude plugin uninstall commandit@commandit`
-- Codex: `codex plugin remove commandit@commandit`
+- Codex: `codex mcp logout commandit`, then `codex plugin remove commandit@commandit`
 - Antigravity: `agy plugin uninstall commandit`
 
 ## Other AI tools
 
 Any tool that connects to MCP servers over HTTP can use the address `https://api.commandit.com/mcp`. In CommandIT, open **Profile → Connected AI tools → Connect an AI tool** (**Connect another AI tool** once you have a connection) and choose **Other tools** for step-by-step setup and the **Server address**.
 
-Plugin version 1.0.7.
+## Support and license
+
+Get help at https://commandit.com/support. The privacy policy is at https://commandit.com/privacy.
+
+License: MIT
+
+Plugin version 1.1.0.
