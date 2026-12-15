@@ -11,7 +11,7 @@ CommandIT runs an MSP's clients, tickets, devices, quotes and projects. Read thi
 
 1. Every call acts as the person who signed in to this connection, with that person's permissions, and is audited under their name.
 2. A tool you cannot see may be one whose scope this connection does not hold, or one whose capability is not available for this account. Tell the person which tool you needed; do not look for another route to the same thing.
-3. Anything a client would see is a proposal, unless this connection holds `workspace:act` and the client's AI action rules let it happen at once. The call's answer says which happened. A proposal waits for the person to send or apply it, at the proposal link the answer gives. Check on it with `get_proposal_status`.
+3. Anything a client would see is a proposal, unless this connection holds `workspace:act` and the client's AI action rules let it happen at once. The call's answer says which happened. A proposal waits in **Profile → Connected AI tools** (and at the proposal link the answer gives) for the person to send or apply it. Check on it with `get_proposal_status`.
 4. The connection is limited to 60 tool calls a minute. Past that the server answers 429 with a Retry-After; wait that long before calling again.
 
 ## Scopes

@@ -30,7 +30,7 @@ Installing the plugin does not start sign-in. Sign in with the command for your 
 
 - Claude Code: run `claude mcp login plugin:commandit:commandit` in a terminal.
 - Codex: run `codex mcp login commandit`.
-- Antigravity: type `/plugin`, expand **commandit** under **Installed**, and choose **Sign in**.
+- Antigravity: type `/plugin`, expand **commandit** under **Installed**, and choose **Sign in**. After you approve in the browser, the page shows an authorization code with a **Copy to clipboard** button. Copy it and paste it into Antigravity.
 
 Your browser opens CommandIT. Sign in and approve the connection. Your CommandIT administrator must have turned on connected AI tools for your workspace.
 
@@ -44,7 +44,7 @@ Your browser opens CommandIT. Sign in and approve the connection. Your CommandIT
 
 In CommandIT, open **Profile → Connected AI tools** and disconnect the tool there. Then remove the plugin:
 
-- Claude Code: `claude plugin uninstall commandit@commandit`
+- Claude Code: `claude mcp logout plugin:commandit:commandit`, then `claude plugin uninstall commandit@commandit`
 - Codex: `codex mcp logout commandit`, then `codex plugin remove commandit@commandit`
 - Antigravity: `agy plugin uninstall commandit`
 
@@ -58,4 +58,4 @@ Get help at https://commandit.com/support. The privacy policy is at https://comm
 
 License: MIT
 
-Plugin version 1.1.0.
+Plugin version 1.1.1.

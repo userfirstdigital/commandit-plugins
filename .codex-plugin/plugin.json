@@ -1,6 +1,6 @@
 {
   "name": "commandit",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
   "author": {
     "name": "CommandIT",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "CommandIT",
     "shortDescription": "Tickets, devices and quotes",
-    "longDescription": "CommandIT is a PSA and RMM tool for managed service providers. This plugin connects your AI tool to CommandIT. It works as you, with the permissions your CommandIT login already has. It can search tickets, read devices, read quotes and projects, and check proposal status. It can also draft client replies and status changes. A draft does not reach the client on its own. Under the default rule, the draft waits in CommandIT as a proposal until a technician reviews it and sends it. Your organization can change those rules in CommandIT. The plugin stores a sign-in token on your machine. The plugin never sees your CommandIT password. You can disconnect it at any time from Profile, then Connected AI tools. Output from your AI tool goes to that tool's provider under its own terms. For help, see the support page or open an issue on the plugin repository.",
+    "longDescription": "CommandIT is a PSA and RMM tool for managed service providers. This plugin connects your AI tool to CommandIT. It works as you, with the permissions your CommandIT login already has. It can search tickets, read devices, read quotes and projects, and check proposal status. It can also draft client replies and status changes. A draft does not reach the client on its own. Under the default rule, the draft waits in CommandIT as a proposal until a technician reviews it and sends it. Your organization can change those rules in CommandIT. The plugin stores a sign-in token on your machine. The plugin never sees your CommandIT password. Stored passwords and secrets are never returned by any tool. You can disconnect it at any time from Profile, then Connected AI tools. Output from your AI tool goes to that tool's provider under its own terms. For help, see the support page or open an issue on the plugin repository.",
     "developerName": "CommandIT",
     "category": "Productivity",
     "websiteURL": "https://github.com/userfirstdigital/commandit-plugins",
