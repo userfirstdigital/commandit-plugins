@@ -1,12 +1,12 @@
 {
   "name": "commandit",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
   "author": {
     "name": "CommandIT",
     "url": "https://github.com/userfirstdigital/commandit-plugins"
   },
-  "homepage": "https://github.com/userfirstdigital/commandit-plugins",
+  "homepage": "https://commandit.com",
   "repository": "https://github.com/userfirstdigital/commandit-plugins",
   "keywords": [
     "msp",
@@ -17,5 +17,8 @@
   ],
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://commandit.com/privacy"
+  "documentationUrl": "https://github.com/userfirstdigital/commandit-plugins#readme",
+  "supportUrl": "https://commandit.com/support",
+  "privacyPolicyUrl": "https://commandit.com/privacy",
+  "termsOfServiceUrl": "https://commandit.com/terms"
 }
