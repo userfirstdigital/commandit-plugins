@@ -1,6 +1,6 @@
 {
   "name": "commandit",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Work tickets, devices, quotes and projects in CommandIT from your AI tool, signed in as you.",
   "author": {
     "name": "CommandIT",
@@ -16,9 +16,5 @@
     "mcp"
   ],
   "license": "MIT",
-  "icon": "./assets/logo.png",
-  "documentationUrl": "https://github.com/userfirstdigital/commandit-plugins#readme",
-  "supportUrl": "https://commandit.com/support",
-  "privacyPolicyUrl": "https://commandit.com/privacy",
-  "termsOfServiceUrl": "https://commandit.com/terms"
+  "icon": "./.claude-plugin/icon.png"
 }
