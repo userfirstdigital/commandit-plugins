@@ -58,4 +58,4 @@ Get help at https://commandit.com/support. The privacy policy is at https://comm
 
 License: MIT
 
-Plugin version 1.2.1.
+Plugin version 1.2.3.

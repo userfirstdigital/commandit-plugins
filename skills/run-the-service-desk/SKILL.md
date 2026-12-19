@@ -1,0 +1,40 @@
+---
+name: run-the-service-desk
+description: "Run the service desk for a manager: read the queue by state and team, rank tickets by priority and due date, check proposals a technician has yet to finish, and build a client report. Reads, plus the internal work named in its steps."
+---
+
+# Run the service desk
+
+Use this for a service-desk manager's questions: what is open in the queue, which tickets need attention first, which proposals still wait for a technician, and what a client's report shows. It reads. The changes it points to belong to other skills.
+
+## How to work
+
+1. Read the queue with `search_tickets`: state open, active, closed or all, the team (`mine` or a team id), an assignee (`me` or a user id), and a type. It returns up to 25 a page, newest activity first. Pass page for the next one.
+2. The queue has no priority filter. Read each ticket you will rank with `get_ticket` for its priority, status, due date and assignee. Priority names and ids come from `list_record_options` with kind `ticket`.
+3. Rank the tickets the manager asked about by priority and due date, and say how you ranked them.
+4. For a ticket that needs a new holder, a note or a new priority, follow `dispatch-the-team`. For a reply, a status change or a resolution, follow `work-a-ticket`.
+5. Proposals have no list tool. A reply or status change a team member made for a client waits as a proposal in **Profile → Connected AI tools** until a technician sends or applies it. Check one you made by its id with `get_proposal_status`, which shows whether it is open, used, dismissed or expired.
+6. For a client report, start the Client report prompt with the client's name or id. It reads the client's devices, purchases and people, and builds the report in the session. It needs `client_records:read`. It leaves the session only when the person asks to send it to the client; that is `reply_to_client`, from `work-a-ticket`, and it may come back proposed.
+
+## Tools
+
+- `search_tickets`: list up to 25 tickets you may see, filtered by search text, state, type, assignee or team, newest activity first.
+- `get_ticket`: read one ticket: its status, priority, type, assignee, team, due date and revision.
+- `list_record_options`: the ids and names a ticket write takes, such as the priorities and statuses.
+- `get_proposal_status`: a proposal you made: its state (open, used, dismissed or expired), and its result once it has been sent. Only your own proposals are readable.
+- Client report prompt: builds an HTML report on a client's devices, purchases and people, in the MSP's colours. It needs `client_records:read`.
+
+Reads of tickets need `workspace:read`. `get_proposal_status` needs `workspace:propose`.
+
+## What to tell the person
+
+- Say which page of the queue you read and whether more pages remain. One page is not the whole queue.
+- Give counts by state from the pages you read, and say that the priority of each ticket came from `get_ticket`.
+- Report a proposal by the state `get_proposal_status` shows. `open`: it waits for a technician in Profile → Connected AI tools. `used`: it was sent. `dismissed` or `expired`: nothing was sent and nobody is working on it.
+
+## Don't
+
+- Don't rank the queue by priority until you have read each ticket with `get_ticket`.
+- Don't say a proposal is done while it waits in Profile → Connected AI tools. Say it is done only when `get_proposal_status` shows it used.
+- Don't send a report to the client on your own initiative. That is `reply_to_client`, and only when the person asks for it.
+- Don't read a proposal as sent from the queue or from a ticket's history. Only `get_proposal_status` shows its state.
