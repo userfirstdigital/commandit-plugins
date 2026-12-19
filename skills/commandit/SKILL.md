@@ -21,8 +21,8 @@ This connection holds some or all of these scopes:
 - `device_investigation:read`: run read-only checks on devices you can reach.
 - `device_investigation:request_change`: propose a device change for a technician to confirm in CommandIT.
 - `device_investigation:terminal`: open terminal sessions on devices; a person approves each one where your AI action rules say Ask.
-- `workspace:read`: read devices, documents, tickets, people, projects, roadmap and quotes, as you can.
-- `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes and roadmap items. Nothing it does reaches a client.
+- `workspace:read`: read devices, documents, tickets, people, projects, roadmap items, proposals and quotes, as you can.
+- `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes, and roadmap items and their proposals while they are internal. Nothing it does reaches a client.
 - `workspace:propose`: reply to clients, move and resolve tickets through `reply_to_client`, `set_ticket_status` and `resolve_ticket`, as proposals the person reviews, and prepare a quote with `propose_quote_send`.
 - `client_records:read`: read client records for reports, including retired devices, purchases, invoices and people's licences.
 - `workspace:act`: attach files to tickets as internal files, and let a reply, a status change or a resolution happen at once where the client's AI action rules allow it.
