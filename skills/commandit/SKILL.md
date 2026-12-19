@@ -48,6 +48,6 @@ These need `client_records:read`. Each list returns pages: pass its next_cursor 
 ## Don't
 
 - Don't report a proposal as done until `get_proposal_status` shows it used.
-- Passwords and secrets are never returned by any tool, so do not ask a person to paste one into a call.
+- Do not ask a person to paste a login, a key or a token into a call.
 - Don't retry a call the server refused for the rate limit before its Retry-After has passed.
 - Don't treat a missing tool as a fault to work around; it can mean its scope is not granted or its capability is not available for this account.
