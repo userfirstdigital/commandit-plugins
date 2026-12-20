@@ -13,7 +13,8 @@ Use this when a leader asks how a client or the whole business is doing: which c
 2. Read the client's billing with `list_client_purchases`: its CommandIT invoices and sales orders, newest first, with their lines and serials. For a full report on a client's devices, purchases and people, start the Client report prompt with the client's name or id. It needs `client_records:read`, as `list_client_purchases` does.
 3. Read quotes with `search_quotes`. Its tab is open (the default), accepted, declined, lost or all. Pass mine only when the leader asks about their own quotes. Read one quote with `get_quote`, by number or id, for its totals, versions and status.
 4. Read projects with `search_projects` by name, a page at a time. Read one with `get_project` for its tasks in order. Give its id or its PRJ- number.
-5. Answer from what you read: each figure with its date and the client, quote or project it belongs to. Say which read came back empty or refused.
+5. For how the service is doing, read the service reports over one date window, `YYYY-MM-DD` bounds at most 365 days apart. Start with `get_ticket_volume_report` and `get_aging_tickets_report` for volume and aging, then `get_sla_compliance_report` and `get_quality_report` for SLA and quality, then `get_tech_utilization_report` for utilization. Before a client meeting, read `get_client_summary_report` for that client over the same window. The reports need `insights:read`, and each one also needs its own report permission; a report you may not see is refused, so say which one it was.
+6. Answer from what you read: each figure with its date and the client, quote or project it belongs to. Say which read came back empty or refused.
 
 ## Tools
 
@@ -25,6 +26,13 @@ Use this when a leader asks how a client or the whole business is doing: which c
 - `get_quote`: one quote by number or id: header, sections, lines, totals, versions and status.
 - `search_projects`: search the projects you may see by name, a page at a time.
 - `get_project`: one project with its tasks in order; give its id or its PRJ- number.
+- `get_ticket_volume_report`: tickets opened and closed over one window, by day, week or month; a team filter narrows it to that team. It needs `insights:read`.
+- `get_aging_tickets_report`: open tickets grouped into age brackets, with the average, median and oldest age, and a page of them. It needs `insights:read`.
+- `get_sla_compliance_report`: response and resolution SLA compliance over one window, with the trend and a page of breaches. It needs `insights:read`.
+- `get_tech_utilization_report`: each technician's logged and scheduled hours and utilization over one window, with a summary. It needs `insights:read`.
+- `get_work_share`: how much of the team's work goes through AI, per person, last 7 or 30 days: the ticket updates each person wrote, split into those a connected AI wrote and the rest, and their recorded AI tool calls. Leave out user_id for the whole team. It needs `insights:read` and `reports.tech_utilization.read`, for anyone's row, your own included.
+- `get_quality_report`: quality measures over one window, by day, week or month, with the escalation figures, for the teams you name. It needs `insights:read`.
+- `get_client_summary_report`: one client's tickets, average resolution hours, response and resolution attainment and top categories over one window; give its id. It needs `insights:read`.
 
 ## What to tell the person
 

@@ -27,8 +27,9 @@ Use this when the person wants to see who holds which tickets, wants a ticket gi
 - `find_colleague`: find people on your own staff by part of a name, with a user id and job title. It needs `workspace:tasks`.
 - `update_ticket`: change priority, impact, urgency, type, subtype, assigned user or assigned team, with the revision from `get_ticket`. It needs `workspace:edit`.
 - `add_internal_note`: add a note the client never sees; it records that it came from this connected AI tool. It needs `workspace:edit`.
+- `list_schedule_entries`: technician schedule entries in one window, `from` and `to` at most 45 days apart; user_id narrows it to one technician. It needs `operations:read` and the right to see the team schedule.
 
-Reads need `workspace:read`. `update_ticket` and `add_internal_note` need `workspace:edit`.
+The other reads need `workspace:read`. `update_ticket` and `add_internal_note` need `workspace:edit`.
 
 ## What to tell the person
 

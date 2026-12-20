@@ -32,8 +32,28 @@ Use this for a security question about a client's devices: which devices are exp
 - `request_device_change`: propose a script for the technician to run on one device; nothing runs until the technician confirms it in CommandIT.
 - `get_device_change_status`: a change proposal you made: pending, confirmed, declined or expired, and its output once confirmed.
 - `plan_fleet_action`: propose one command for up to 500 devices, or the matches of a posture query, as a fleet run; it waits for a technician with approval rights in CommandIT.
+- `list_security_events`: the security events at one client, with filters for device, category, escalation, `since` and `until`; one page, with has_more.
+- `get_security_event`: one security event by its id, with its category.
+- `list_threat_indicators`: the active threat indicators in the workspace's own list, matched on `q` and filtered by `type`.
+- `get_training_status`: the security-awareness training status of the MSP's own staff.
 
 The read and investigation tools need `device_investigation:read`. The change tools, `request_device_change`, `get_device_change_status` and `plan_fleet_action`, need `device_investigation:request_change`.
+
+The four security tools need `security:read`.
+
+## The week's review
+
+For a review of the week, use the security tools for three things:
+
+- Events since a date: `list_security_events` with `since`, a UTC date-time such as 2026-01-31T00:00:00Z. Read one event with `get_security_event` when a line needs its detail.
+- The active indicators of a type: `list_threat_indicators` with `type`, and `q` to narrow it.
+- Staff behind on training: `get_training_status`.
+
+Events are read one client per call. Take the clients the person names, or those `query_fleet_posture` or `list_alerts` shows; where you have only a client's name, find its id with `search_clients`. Call `list_security_events` once for each client, and say which clients were covered.
+
+Training status covers the MSP's own staff, not the clients' users.
+
+This plugin has no reputation lookup. The indicators are the workspace's own list, so do not present one as a reputation verdict on a value.
 
 ## What to tell the person
 

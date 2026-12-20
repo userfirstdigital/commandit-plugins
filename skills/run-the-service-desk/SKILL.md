@@ -26,6 +26,19 @@ Use this for a service-desk manager's questions: what is open in the queue, whic
 
 Reads of tickets need `workspace:read`. `get_proposal_status` needs `workspace:propose`.
 
+## Alerts, patches and backups
+
+Read these with the operations tools. Each needs `operations:read` and the person's own right to see that data. Where one is refused, say which.
+
+- `list_alerts`: the alerts you may view, 25 a page by default (100 at most), filtered by organization, device, severity or status. Pass page for the next one.
+- `get_alert`: one alert with its device, ticket and its first 50 actions. actions_has_more says when more exist.
+- `get_device_patches`: one device's active patches, most recently seen first, 50 by default.
+- `get_patch_compliance`: an organization's patch compliance report and its policy compliance. A part is null when you may not view it.
+- `list_patch_exposure`: the devices in an organization with their patch exposure age, up to 50 by default (200 at most). has_more says more devices exist.
+- `list_backup_exceptions`: an organization's backup exceptions, 10 a page by default.
+- `get_backup_coverage`: backup coverage for one organization, or for every client you may view.
+- `get_device_backup_status`: one device's backup job statuses, 20 by default.
+
 ## What to tell the person
 
 - Say which page of the queue you read and whether more pages remain. One page is not the whole queue.

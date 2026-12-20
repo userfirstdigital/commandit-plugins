@@ -21,10 +21,15 @@ This connection holds some or all of these scopes:
 - `device_investigation:read`: run read-only checks on devices you can reach.
 - `device_investigation:request_change`: propose a device change for a technician to confirm in CommandIT.
 - `device_investigation:terminal`: open terminal sessions on devices; a person approves each one where your AI action rules say Ask.
+- `ai_actions:request`: ask CommandIT to run actions on devices and Microsoft 365, such as restarting a service or letting a blocked user sign in again. Each client's AI action rules decide: Off refuses, Suggest asks for a person's yes first, Do it and tell me runs it at once.
 - `workspace:read`: read devices, documents, tickets, people, projects, roadmap items, proposals and quotes, as you can.
 - `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes, and roadmap items and their proposals while they are internal. Nothing it does reaches a client.
 - `workspace:propose`: reply to clients, move and resolve tickets through `reply_to_client`, `set_ticket_status` and `resolve_ticket`, as proposals the person reviews, and prepare a quote with `propose_quote_send`.
 - `client_records:read`: read client records for reports, including retired devices, purchases, invoices and people's licences.
+- `operations:read`: read alerts, patch and backup status, and the team schedule for the clients you can see.
+- `knowledge:read`: search and read the documents you can see.
+- `security:read`: read security events, threat indicators and staff security-awareness training, as you can.
+- `insights:read`: read the service reports you can see: ticket volume, ageing, SLA, utilization, quality, client summaries and how much work goes through connected AI.
 - `workspace:act`: attach files to tickets as internal files, and let a reply, a status change or a resolution happen at once where the client's AI action rules allow it.
 - `workspace:tasks`: manage your to-do and tasks: add, change, finish and delete them, give them to colleagues and follow them. Nothing it does reaches a client.
 
@@ -44,6 +49,24 @@ These need `client_records:read`. Each list returns pages: pass its next_cursor 
 - `list_client_purchases`: one client's CommandIT invoices and sales orders, newest first, with their lines and serials.
 - `list_client_people`: one client's contacts, with each person's Microsoft 365 account and licences when you may see them.
 - `get_branding`: the MSP's name, colours and logo link, for the report's header.
+
+## Microsoft 365
+
+These need `client_records:read`. The users list returns pages: pass its next_cursor back until it is null. Both lists show the last synced data and change nothing in Microsoft 365. When a client is reported as not connected, say it is not connected, not that it has no licences or users.
+
+- `list_m365_licences`: one client's Microsoft 365 licences, with the total, how many are assigned and how many are free. A client with no connected tenant is reported as not connected, with an empty list. Read it before you suggest a licence change.
+- `list_m365_users`: one client's active directory users, guests included, with their licence part numbers and the CommandIT person each is matched to (null when none). last_synced_at says when the directory was last read.
+
+## Actions
+
+These need `ai_actions:request`. Each request runs one action on a device or in Microsoft 365, under the client's AI action rules.
+
+- Before a software, licence or group action, call `list_ai_action_options` and use an id it returns. Software packages are candidates; `request_ai_action` decides whether one fits the device.
+- Call `request_ai_action` with the action_key, the device or the client and directory user, and a one-line `reason` the technician reads on the record.
+- If the answer is waiting_for_approval, say that a person in CommandIT has to decide it, and that you will check when the technician asks. Do not ask the technician to approve it in this chat.
+- If the answer is run_limit, say that this connection has used its hourly allowance at this client, and when it may run again.
+- After `ran` or `started`, check with `get_ai_action_status`. Say the action worked only when its status is `succeeded`.
+- Note the outcome with `add_internal_note` so it is on the record.
 
 ## Don't
 
