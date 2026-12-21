@@ -21,7 +21,7 @@ This connection holds some or all of these scopes:
 - `device_investigation:read`: run read-only checks on devices you can reach.
 - `device_investigation:request_change`: propose a device change for a technician to confirm in CommandIT.
 - `device_investigation:terminal`: open terminal sessions on devices; a person approves each one where your AI action rules say Ask.
-- `ai_actions:request`: ask CommandIT to run actions on devices and Microsoft 365, such as restarting a service or letting a blocked user sign in again. Each client's AI action rules decide: Off refuses, Suggest asks for a person's yes first, Do it and tell me runs it at once.
+- `ai_actions:request`: Ask CommandIT to run actions on devices and Microsoft 365, such as restarting a service or letting a blocked user sign in again. Each client's AI action rules decide: Off refuses; Suggest asks first, and for three low-risk actions your yes can come through this AI tool, where CommandIT can't tell it from the AI's own; Do it and tell me runs it at once.
 - `workspace:read`: read devices, documents, tickets, people, projects, roadmap items, proposals and quotes, as you can.
 - `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes, and roadmap items and their proposals while they are internal. Nothing it does reaches a client.
 - `workspace:propose`: reply to clients, move and resolve tickets through `reply_to_client`, `set_ticket_status` and `resolve_ticket`, as proposals the person reviews, and prepare a quote with `propose_quote_send`.
@@ -63,8 +63,14 @@ These need `ai_actions:request`. Each request runs one action on a device or in 
 
 - Before a software, licence or group action, call `list_ai_action_options` and use an id it returns. Software packages are candidates; `request_ai_action` decides whether one fits the device.
 - Call `request_ai_action` with the action_key, the device or the client and directory user, and a one-line `reason` the technician reads on the record.
-- If the answer is waiting_for_approval, say that a person in CommandIT has to decide it, and that you will check when the technician asks. Do not ask the technician to approve it in this chat.
-- If the answer is run_limit, say that this connection has used its hourly allowance at this client, and when it may run again.
+- If the answer is waiting_for_approval, read its answer_with and act on it:
+  - chat: say why, in your own words. Then ask the technician the question from the result, word for word, with your own question tool, offering Yes and No. Send what they chose with `answer_ai_action`, as `yes` or `no`. If you have no question tool, ask in plain text and wait for their answer.
+  - own_page: say why, give the technician the link from the result, and carry on with other work. Do not ask for a yes in this chat.
+  - second_person: say that someone else has to approve it, and give the link.
+- A waiting result without answer_with is an old one sent again. Read `get_ai_action_status` first, and go by what it says.
+- If nobody is there to answer, do not answer for them. Leave the question open, go on with what does not depend on it, and list the open questions at the end of your reply.
+- On answer_in_commandit, give the technician the link from the refusal's details, and say who answers there: the technician if the details say "you", or a colleague if they say "someone_else".
+- On run_limit, say so, and stop asking for answers.
 - After `ran` or `started`, check with `get_ai_action_status`. Say the action worked only when its status is `succeeded`.
 - Note the outcome with `add_internal_note` so it is on the record.
 
