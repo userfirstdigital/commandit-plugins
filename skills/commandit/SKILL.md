@@ -22,10 +22,10 @@ This connection holds some or all of these scopes:
 - `device_investigation:request_change`: propose a device change for a technician to confirm in CommandIT.
 - `device_investigation:terminal`: open terminal sessions on devices; a person approves each one where your AI action rules say Ask.
 - `ai_actions:request`: Ask CommandIT to run actions on devices and Microsoft 365, such as restarting a service or letting a blocked user sign in again. Each client's AI action rules decide: Off refuses; Suggest asks first, and for three low-risk actions your yes can come through this AI tool, where CommandIT can't tell it from the AI's own; Do it and tell me runs it at once.
-- `workspace:read`: read devices, documents, tickets, ticket templates, change requests, vendor cases, vendors, people, projects, roadmap items, proposals and quotes, as you can.
-- `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes, and roadmap items and their proposals while they are internal. Nothing it does reaches a client.
+- `workspace:read`: read devices, documents, tickets, ticket templates, change requests, vendor cases, vendors, people, projects, leadership requests, roadmap items, proposals, proposal templates and quotes, as you can.
+- `workspace:edit`: make internal changes: notes, ticket fields, tasks, your time, draft quotes, leadership requests, ticket links and revisit dates on opportunities, proposal templates, and roadmap items and their proposals while they are internal. It sends nothing to a client, but a ticket or leadership request it opens can show in the client's portal.
 - `workspace:propose`: reply to clients, move and resolve tickets through `reply_to_client`, `set_ticket_status` and `resolve_ticket`, as proposals the person reviews, and prepare a quote with `propose_quote_send`. Also plan a bulk ticket change and draft a ticket rule, without making them.
-- `client_records:read`: read client records for reports, including retired devices, purchases, invoices and people's licences, and what the distributor bills your company, with your costs.
+- `client_records:read`: read client records for reports, including retired devices, purchases, invoices and people's licences, what the distributor bills your company, with your costs, and Leadership opportunities, such as what is due for replacement.
 - `operations:read`: read alerts, patch and backup status, and the team schedule for the clients you can see, and your automations with their runs.
 - `knowledge:read`: search and read the documents you can see.
 - `passwords:read`: find the passwords you can see by any detail except the secret. The password itself and its one-time code are never returned.
@@ -106,6 +106,15 @@ These need `knowledge:suggest`. The first two read only. The others put back wha
 - `suggest_client_rule`: suggest a rule staff follow on every ticket of the client. It waits for a reviewer.
 - `correct_record`: correct wrong fields of a device or site. It is saved at once in the person's name when they may edit the record; otherwise it waits for a reviewer.
 - `save_record_note`: write or replace a note on a device, site or client. On a device or site the person may edit, it is saved at once in their name; otherwise, and always on a client, it waits for a reviewer.
+
+## Leadership opportunities
+
+An opportunity is a gap CommandIT found at a client: something missing against its spec or your standard, or something due for replacement. Reading them needs `client_records:read`; linking a ticket and setting a revisit date also need `workspace:edit`.
+
+- What is due for replacement: `list_opportunities` for that client, with the source kind lifecycle. `get_opportunity` gives one gap in full, with the devices or people it affects.
+- `get_telemetry_gaps` names the clients and areas CommandIT cannot measure yet. Say so before you call a client clean.
+- `get_area_matrix` compares clients by service area.
+- `link_opportunity_ticket` ties the ticket that does the work, `unlink_opportunity_ticket` unties it, and `set_opportunity_revisit` sets the date to look again, or clears it with null.
 
 ## Distributor purchases
 
