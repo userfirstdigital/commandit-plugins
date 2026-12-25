@@ -67,6 +67,7 @@ Use `edit_roadmap_proposal` to quote exact old text and replace it. Use `write_r
 - `get_roadmap_proposal` — Read the outline, version and block ids for the current proposal or a revision.
 - `read_roadmap_proposal` — Read HTML or CSS in pages for the current proposal or a revision.
 - `list_roadmap_proposal_templates` — List active templates available to this item.
+- `get_roadmap_proposal_template`: Read one listed template with the brief that says how to write from it.
 - `list_roadmap_proposal_revisions` — List saved revisions and who saved them.
 - `edit_roadmap_proposal` — Replace exact, unique text in order, keeping every block marker once.
 - `write_roadmap_proposal` — Save the whole text with the version you read, keeping all markers.

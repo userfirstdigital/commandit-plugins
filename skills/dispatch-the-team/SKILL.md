@@ -9,9 +9,9 @@ Use this when the person wants to see who holds which tickets, wants a ticket gi
 
 ## How to work
 
-1. List the tickets with `search_tickets`. Filter by state (open, active, closed or all), by assignee (`me` or a user id), by team (`mine` or a team id), and by type. It returns up to 25 a page, newest activity first; pass page for the next one.
-2. Read each ticket you may act on with `get_ticket`. Keep the revision it returns, and read the priority there too. The list has no priority filter, so do not rank by priority until you have read the tickets.
-3. Read the history with `list_ticket_updates` when the person asks why a ticket is where it is, and the plan with `list_ticket_tasks` when they ask who has which task.
+1. List the tickets with `search_tickets`. Filter by state (open, active, closed or all), by assignee (`me` or a user id), by team (`mine` or a team id), and by type. It returns 25 a page by default, newest activity first; `limit` takes up to 50. Pass page for the next one.
+2. Read a ticket with `get_ticket` only when you will act on it or its description matters. Keep the revision it returns; `update_ticket` needs it. Each row already has the priority, so rank a queue from the rows.
+3. Read the history with `list_ticket_updates` when the person asks why a ticket is where it is: 10 at a time by default (`limit` up to 20), with a note over 1,000 characters cut and marked body_truncated. Pass `full` set to true, with a small `limit`, for up to 4 KB of each note when the exact wording matters. Read the plan with `list_ticket_tasks` when they ask who has which task.
 4. Look up the ids you need. `list_record_options` with kind `ticket` gives the priorities every ticket takes. `find_colleague` finds a person's user id by part of a name; it needs `workspace:tasks`. If it is not offered, ask the person for the colleague; do not guess an id.
 5. Reassign with `update_ticket`: pass the revision from `get_ticket` as the expected revision, then the assignee user id or the assignee team id. Null clears that assignee. Moving a ticket from one team to another also needs a team change reason: a reason code from the escalation menu, and the reason text when the code is other. Without it the call is refused as TEAM_CHANGE_REASON_REQUIRED. If the call says the ticket changed, read it again with `get_ticket` before you retry.
 6. Leave a note for colleagues with `add_internal_note`. The client never sees it, and it records that it came from this connected AI tool.
@@ -19,9 +19,9 @@ Use this when the person wants to see who holds which tickets, wants a ticket gi
 
 ## Tools
 
-- `search_tickets`: list up to 25 tickets you may see, filtered by search text, state, type, assignee or team, newest activity first.
+- `search_tickets`: list the tickets you may see, 25 a page (`limit` up to 50), filtered by search text, state, type, assignee or team, newest activity first.
 - `get_ticket`: read one ticket by id or number: its status, priority, type, assignee, team, due date and revision.
-- `list_ticket_updates`: a ticket's notes and history, newest first.
+- `list_ticket_updates`: a ticket's notes and history, newest first, 10 a page (`limit` up to 20); a note over 1,000 characters is cut and marked body_truncated; with `full` true the cut is at 4 KB.
 - `list_ticket_tasks`: a ticket's tasks in their order, each with its status, assignee and due date.
 - `list_record_options`: the ids and names a ticket write takes, such as the priorities and statuses.
 - `find_colleague`: find people on your own staff by part of a name, with a user id and job title. It needs `workspace:tasks`.

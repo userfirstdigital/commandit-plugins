@@ -14,7 +14,8 @@ Use this when a leader asks how a client or the whole business is doing: which c
 3. Read quotes with `search_quotes`. Its tab is open (the default), accepted, declined, lost or all. Pass mine only when the leader asks about their own quotes. Read one quote with `get_quote`, by number or id, for its totals, versions and status.
 4. Read projects with `search_projects` by name, a page at a time. Read one with `get_project` for its tasks in order. Give its id or its PRJ- number.
 5. For how the service is doing, read the service reports over one date window, `YYYY-MM-DD` bounds at most 365 days apart. Start with `get_ticket_volume_report` and `get_aging_tickets_report` for volume and aging, then `get_sla_compliance_report` and `get_quality_report` for SLA and quality, then `get_tech_utilization_report` for utilization. Before a client meeting, read `get_client_summary_report` for that client over the same window. The reports need `insights:read`, and each one also needs its own report permission; a report you may not see is refused, so say which one it was.
-6. Answer from what you read: each figure with its date and the client, quote or project it belongs to. Say which read came back empty or refused.
+6. For the business's own numbers and plans, call `list_scorecard_measures` for the measure keys, targets and owners, then `get_scorecard_weeks` for up to 5 measures over up to 52 weeks. The active agreement count and monthly recurring revenue are two of the measures. Read the quarter with `list_quarter_goals`, and what stands in the way with `list_business_problems`. A null week, or a measure with no source, is unknown: give the reason the read gives, and never call it zero. These need `business:read`.
+7. Answer from what you read: each figure with its date and the client, quote or project it belongs to. Say which read came back empty or refused.
 
 ## Tools
 
@@ -33,6 +34,10 @@ Use this when a leader asks how a client or the whole business is doing: which c
 - `get_work_share`: how much of the team's work goes through AI, per person, last 7 or 30 days: the ticket updates each person wrote, split into those a connected AI wrote and the rest, and their recorded AI tool calls. Leave out user_id for the whole team. It needs `insights:read` and `reports.tech_utilization.read`, for anyone's row, your own included.
 - `get_quality_report`: quality measures over one window, by day, week or month, with the escalation figures, for the teams you name. It needs `insights:read`.
 - `get_client_summary_report`: one client's tickets, average resolution hours, response and resolution attainment and top categories over one window; give its id. It needs `insights:read`.
+- `list_scorecard_measures`: the scorecard's measures, with what each means, its source, latest stored week, targets and owners, and the teams. It needs `business:read`.
+- `get_scorecard_weeks`: the stored weekly values of 1 to 5 measures, for the company or one team. It needs `business:read`.
+- `list_quarter_goals`: one quarter's goals with progress, milestones and this week's check-in. It needs `business:read`.
+- `list_business_problems`: the problems the team raised, with votes and the latest decision. It needs `business:read`.
 
 ## What to tell the person
 
